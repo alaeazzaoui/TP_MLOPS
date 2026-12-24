@@ -1,0 +1,331 @@
+[
+  {
+    "id": "f1000000000000a1",
+    "type": "tab",
+    "label": "Réentraîner d'un clic",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "f1a",
+    "type": "inject",
+    "z": "f1000000000000a1",
+    "name": "Lancer le réentraînement",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{}",
+    "payloadType": "json",
+    "x": 160,
+    "y": 100,
+    "wires": [
+      [
+        "f1b"
+      ]
+    ]
+  },
+  {
+    "id": "f1b",
+    "type": "http request",
+    "z": "f1000000000000a1",
+    "name": "Prefect : créer une exécution",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://127.0.0.1:4200/api/deployments/d7dd09d4-272b-4669-9fe8-1f65043f47d6/create_flow_run",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 400,
+    "y": 100,
+    "wires": [
+      [
+        "f1c"
+      ]
+    ]
+  },
+  {
+    "id": "f1c",
+    "type": "change",
+    "z": "f1000000000000a1",
+    "name": "Résumé",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "'Exécution ' & payload.name & ' créée, état : ' & payload.state.name",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 610,
+    "y": 100,
+    "wires": [
+      [
+        "f1d"
+      ]
+    ]
+  },
+  {
+    "id": "f1d",
+    "type": "debug",
+    "z": "f1000000000000a1",
+    "name": "Réponse de Prefect",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 800,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "f2000000000000a2",
+    "type": "tab",
+    "label": "Surveiller le modèle",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "f2a",
+    "type": "inject",
+    "z": "f2000000000000a2",
+    "name": "Toutes les 10 s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "10",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"dataframe_records\":[{\"montant\":8500.0,\"anciennete\":3,\"freq_24h\":9,\"nuit\":1}]}",
+    "payloadType": "json",
+    "x": 140,
+    "y": 100,
+    "wires": [
+      [
+        "f2b"
+      ]
+    ]
+  },
+  {
+    "id": "f2b",
+    "type": "http request",
+    "z": "f2000000000000a2",
+    "name": "Modèle : /invocations",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://127.0.0.1:8101/invocations",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 340,
+    "y": 100,
+    "wires": [
+      [
+        "f2c"
+      ]
+    ]
+  },
+  {
+    "id": "f2c",
+    "type": "switch",
+    "z": "f2000000000000a2",
+    "name": "Fraude prédite ?",
+    "property": "payload.predictions[0]",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "1",
+        "vt": "num"
+      },
+      {
+        "t": "eq",
+        "v": "0",
+        "vt": "num"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 2,
+    "x": 550,
+    "y": 100,
+    "wires": [
+      [
+        "f2d"
+      ],
+      [
+        "f2f"
+      ]
+    ]
+  },
+  {
+    "id": "f2d",
+    "type": "change",
+    "z": "f2000000000000a2",
+    "name": "Message d'alerte",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "Transaction suspecte : 8500 MAD la nuit",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 760,
+    "y": 80,
+    "wires": [
+      [
+        "f2e"
+      ]
+    ]
+  },
+  {
+    "id": "f2e",
+    "type": "debug",
+    "z": "f2000000000000a2",
+    "name": "Alerte fraude",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 960,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "f2f",
+    "type": "debug",
+    "z": "f2000000000000a2",
+    "name": "Transaction normale",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 780,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "f2g",
+    "type": "catch",
+    "z": "f2000000000000a2",
+    "name": "Erreur d'appel",
+    "scope": [
+      "f2b"
+    ],
+    "uncaught": false,
+    "x": 150,
+    "y": 240,
+    "wires": [
+      [
+        "f2h"
+      ]
+    ]
+  },
+  {
+    "id": "f2h",
+    "type": "change",
+    "z": "f2000000000000a2",
+    "name": "Horodater l'incident",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "$now() & ' ALERTE service du modele indisponible : ' & error.message",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 370,
+    "y": 240,
+    "wires": [
+      [
+        "f2i",
+        "f2j"
+      ]
+    ]
+  },
+  {
+    "id": "f2i",
+    "type": "debug",
+    "z": "f2000000000000a2",
+    "name": "Alerte service",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 600,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "f2j",
+    "type": "file",
+    "z": "f2000000000000a2",
+    "name": "reports/alertes.log",
+    "filename": "C:/Users/alaea/Desktop/5IIR/MLOps/tp-mlops/tp-mlops-run/reports/alertes.log",
+    "filenameType": "str",
+    "appendNewline": true,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "none",
+    "x": 610,
+    "y": 270,
+    "wires": [
+      []
+    ]
+  }
+]

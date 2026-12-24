@@ -14,3 +14,7 @@ TP07/nodered/*
 TP09/fraude-api/*.tar
 TP09/fraude-api/api/main.py.orig
 TP09/fraude-api/models/*.pkl
+
+enonces/
+projet/
+TP11/tp11-projet/app_mobile/.claude/
