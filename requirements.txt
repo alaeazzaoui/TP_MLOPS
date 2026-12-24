@@ -1,0 +1,29 @@
+# Environnement du module (installe par .\installer.ps1)
+mlflow
+dvc[all]
+scikit-learn
+pandas
+numpy
+joblib
+pyyaml
+matplotlib
+requests
+# TP5-6 : AutoML (h2o 3.46.0.12 OBLIGATOIRE : les versions 3.48+ exigent une licence payante)
+flaml[automl]
+h2o==3.46.0.12
+# TP7 : orchestration
+prefect
+# TP8 : explicabilite
+shap
+lime
+interpret
+fairlearn
+# TP9-11 : API et applications web
+fastapi
+uvicorn
+flask
+django
+pytest
+httpx
+trustme
+python-dotenv
