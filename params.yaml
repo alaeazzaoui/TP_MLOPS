@@ -3,8 +3,8 @@ preparation:
   random_state: 42                     # graine du decoupage
 entrainement:
   algo: rf                             # rf = foret aleatoire (TP2) ; logreg = defi 1
-  n_estimators: 600                    # nombre d'arbres
-  max_depth: 20                     # profondeur maximale
+  n_estimators: 300                    # nombre d'arbres
+  max_depth: 12                     # profondeur maximale
 validation:
   seuil_f1: 0.82                       # sous ce seuil, le modele est refuse
 defi:
