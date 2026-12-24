@@ -12,6 +12,6 @@ Lecture : tous les outils designent les memes deux causes (le montant et le paie
 Les ecarts viennent des modeles (foret, EBM, XGBoost) et de l'echelle (probabilite ou log-cote).
 
 Phrase pour Mme Benali (exemple) : "Votre paiement de 1 800 MAD a ete bloque surtout parce qu'il
-a ete fait la nuit et que son montant est eleve par rapport a vos habitudes."
+a ete fait la nuit et que son montant est eleve."
 Contrefactuel actionnable : "Le meme paiement fait de jour aurait ete accepte (risque 10 % au lieu de 89 %)."
 (Pas "ayez 92 mois d'anciennete" : la cliente ne peut pas agir dessus.)

@@ -20,14 +20,14 @@ Codes : 200 succes, 401 cle absente/invalide, 422 donnees refusees, 429 trop de 
 ## Plan de tests (etape 17)
 | # | Test                  | Message attendu                         | Obtenu | Capture |
 |---|-----------------------|-----------------------------------------|--------|---------|
-| 1 | Mme Benali            | verdict, 0.8899, version, reference     |        |         |
-| 2 | montant = -5          | Donnees saisies invalides.              |        |         |
+| 1 | Mme Benali            | verdict, 0.8899, version, reference     | conforme, ref. f487b481 | mobile-3-resultat.png |
+| 2 | montant = -5          | Donnees saisies invalides.              | conforme | mobile-4-erreur.png |
 | 3 | mauvaise cle          | Application non autorisee.              |        |         |
 | 4 | conteneur arrete      | Pas de connexion / Service indisponible |        |         |
 | 5 | API muette            | Le service ne repond pas, reessayez.    |        |         |
 | 6 | sans CORS (web)       | Pas de connexion au service.            |        |         |
-| 7 | Django, montant -5    | refuse, aucune ligne dans le journal    |        |         |
+| 7 | Django, montant -5    | refuse, aucune ligne dans le journal    | refuse, 0 ligne | django-montant-negatif.png |
 | 8 | mode avion (tel.)     | Pas de connexion au service.            |        |         |
 
 ## Trace (etape 16)
-Reference application : ........ Reference Django : ........ Lignes du journal : ....
+Reference application : 42db8b6f   Reference Django : 1338d195   Lignes du journal : 2 (une par reference)

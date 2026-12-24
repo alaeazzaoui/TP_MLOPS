@@ -12,6 +12,7 @@ Un sous-dossier par TP : ses scripts `.ps1`, son code Python (`src\`) et ses gui
 | Dossier | Contenu |
 |---------|---------|
 | `TP01\` ... `TP11\` | tout ce qui appartient a un seul TP |
+| `TPxx\captures\` | captures d'ecran et sorties des commandes du TP |
 | `data\`, `models\`, `reports\` | donnees, modeles et resultats **partages** d'un TP a l'autre |
 | `params.yaml`, `dvc.yaml` | reglages et pipeline DVC, communs aux TP 2, 4, 7 et 8 |
 | `enonces\` | les 11 sujets (sur le poste seulement, non publies sur GitHub) |
@@ -19,6 +20,17 @@ Un sous-dossier par TP : ses scripts `.ps1`, son code Python (`src\`) et ses gui
 Les chemins `data/`, `models/`, `reports/` sont relatifs a la racine, comme dans les enonces :
 - les scripts `.ps1` se placent seuls a la racine, on peut les lancer de n'importe ou ;
 - les commandes `python TPxx/src/...` se lancent depuis la racine `tp-mlops`.
+
+## Apercu en images
+
+Toutes les captures sont dans `TPxx\captures\`.
+
+| | |
+|---|---|
+| **TP2** pipeline accepte et refuse ![](TP02/captures/pipeline-parent-enfants.png) | **TP3** registre et alias ![](TP03/captures/registre-staging-production.png) |
+| **TP6** classement H2O AutoML ![](TP06/captures/h2o-flow-leaderboard.png) | **TP7** Node-RED detecte la panne ![](TP07/captures/nodered-flux2-panne.png) |
+| **TP8** explication SHAP ![](TP08/captures/mlflow-explications.png) | **TP9** API dans Docker ![](TP09/captures/docker-construire-lancer-tester.png) |
+| **TP10** espion HTTP / HTTPS ![](TP10/captures/espion-http-https.png) | **TP11** site Django ![](TP11/captures/django-benali.png) |
 
 ## Ordre et serveurs a garder ouverts
 
@@ -113,7 +125,8 @@ Ce qui differe de l'enonce :
 (sorties des deux `dvc repro`, tableau `dvc exp show`, empreintes MD5 du clone).
 Pas besoin du serveur MLflow pour ce TP. Stockage distant : `C:\dvcstore`.
 
-Resultats obtenus : pointeur md5 6203c871... 80 901 octets ; apres max_depth 6 seuls
+Resultats obtenus : pointeur md5 cf9f6f86... 85 902 octets sous Windows (6203c871... 80 901 octets
+dans l'enonce : memes donnees, seules les fins de ligne changent) ; apres max_depth 6 seuls
 `entrainer` et `evaluer` se relancent, F1 0.8306 ; experimentations : profondeur 8 -> 0.8594,
 16 -> 0.8626, 600 arbres/20 -> 0.8593 ; MD5 identique apres `dvc pull` dans le clone.
 
@@ -123,6 +136,8 @@ Ce qui differe de l'enonce :
 - `dvc init` et `dvc add` sont deja faits au TP1 : le script ne refait que ce qui manque
 - `data/prepare` est retire de Git (il avait pu etre commite au TP2) car DVC le gere
 - avant l'etape 1, tout est commite : `git reset --hard` ne peut donc rien vous faire perdre
+- a l'etape 4, `dvc checkout data/transactions.csv.dvc` au lieu de `dvc checkout` : `dvc.yaml` existe deja
+  et le modele du TP2 n'est pas encore dans DVC, la commande complete echouerait sans restaurer le CSV
 - **etape 9 ajoutee** : le TP laisse les donnees v2 et la foret 600 arbres / profondeur 20,
   or les TP suivants attendent les donnees v1 et 300 / 12 (Mme Benali = 0,8899 ; avec les
   donnees v2 on obtient 0,6738). Le script remet donc tout en etat (tag `tp4-fin`).
@@ -144,8 +159,8 @@ Terminal 3 : `.\TP06\servir_tp6.ps1 h2o` ; terminal 4 : `.\TP06\servir_tp6.ps1 f
 Terminal 2 : `python TP06/src/client.py 8100` puis `python TP06/src/client.py 8101`.
 Etape 7 (panne) : redemarrer H2O puis relancer `python TP06/src/client.py 8100` : le client affiche la cause.
 
-Resultats obtenus : H2O F1 **0.8464** (Stacked Ensemble, p1 = 0.999999), latence ~480 ms ;
-FLAML F1 0.8441 (lgbm), latence ~8 ms. Tableau : `reports\tp6_comparaison.md`.
+Resultats obtenus sur ce poste : H2O F1 **0.8613** (enonce : 0.8464, avec XGBoost, absent sous Windows),
+latence 268 ms au demarrage puis 64 a 68 ms ; FLAML F1 0.8441 (lgbm), latence 15 a 16 ms. Tableau : `reports\tp6_comparaison.md`.
 
 **Important : `h2o==3.46.0.12`**. La version actuelle de PyPI (3.48) refuse de demarrer sans
 licence payante ("H2O LICENSE ERROR"). `.\TP06\run_tp6.ps1` installe la bonne version.

@@ -48,9 +48,10 @@ git tag -f v2; dvc push
 Pause-Etape 'Etape 3'
 
 Write-Host "`n=== Etape 4 : retour arriere complet ===" -ForegroundColor Cyan
-git checkout -q v1; dvc checkout
+# on ne vise que le CSV : le modele et data/prepare du TP2 ne sont pas encore dans DVC, un "dvc checkout" complet echouerait
+git checkout -q v1; dvc checkout data/transactions.csv.dvc
 Get-Content data/transactions.csv -TotalCount 2
-git checkout -q $branche; dvc checkout
+git checkout -q $branche; dvc checkout data/transactions.csv.dvc
 Get-Content data/transactions.csv -TotalCount 2
 Write-Host "-> la 2e valeur de montant = la 1re x 1.3"
 Pause-Etape 'Etape 4'

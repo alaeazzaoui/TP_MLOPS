@@ -4,7 +4,7 @@ Signaler une transaction pour verification humaine. Le client recoit une raison 
 ## Usages exclus
 Blocage definitif sans revue humaine (loi 09-08, art. 11). Octroi de credit.
 ## Donnees
-transactions.csv, 5 000 lignes, 11,4 % de fraudes, version DVC du TP 4 (tag v1, md5 6203c871...).
+transactions.csv, 5 000 lignes, 11,4 % de fraudes, version DVC du TP 4 (tag v1, md5 cf9f6f86... sous Windows).
 ## Performances (test, 1 250 transactions)
 F1 0.8636 - precision 0.8769 - rappel 0.8507.
 ## Explicabilite

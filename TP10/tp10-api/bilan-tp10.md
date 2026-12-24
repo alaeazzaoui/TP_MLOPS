@@ -1,12 +1,12 @@
 # TP 10 - Bilan
 
-## Mesures (etapes 6 et 7) - a remplir avec VOS chiffres
+## Mesures (etapes 6 et 7) - faites sur ce poste
 | Mesure                          | req/s | mediane | p95 |
 |---------------------------------|-------|---------|-----|
-| Modele charge une seule fois    |       |         |     |
-| Modele recharge a chaque appel  |       |         |     |
-| 1 processus, 20 clients         |       |         |     |
-| 2 processus, 20 clients         |       |         |     |
+| Modele charge une seule fois    | 29    | 33.5 ms | 45.6 ms |
+| Modele recharge a chaque appel  | 9     | 102.1 ms | 151.9 ms |
+| 1 processus, 20 clients         | 38    | 510.2 ms | 655.1 ms |
+| 2 processus, 20 clients         | 53    | 370.1 ms | 694.7 ms |
 
 ## Securite (etapes 9 a 16)
 | Pratique            | Attaque            | Brouillon                                  | Version securisee                              |
